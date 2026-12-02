@@ -1,0 +1,66 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests and migrations
+    runs-on: ubuntu-24.04
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: journal_app
+          POSTGRES_PASSWORD: ci-test-password
+          POSTGRES_DB: stem_journal_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U journal_app -d stem_journal_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      SECRET_KEY: ci-only-not-a-real-secret
+      DATABASE_URL: postgresql+psycopg://journal_app:ci-test-password@localhost:5432/stem_journal
+      TEST_DATABASE_URL: postgresql+psycopg://journal_app:ci-test-password@localhost:5432/stem_journal_test
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Check the migrations
+        env:
+          DATABASE_URL: postgresql+psycopg://journal_app:ci-test-password@localhost:5432/stem_journal_test
+        run: |
+          flask --app app db upgrade
+          flask --app app db check
+
+      - name: Run the tests
+        run: pytest
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t stem-student-journal .
