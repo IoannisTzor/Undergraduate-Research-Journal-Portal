@@ -71,10 +71,19 @@
             {% for study in accepted %}
               <div class="field--checkbox study-option">
                 <input type="checkbox" id="study-{{ study.id }}" name="study_ids" value="{{ study.id }}" {% if study.id in selected_ids %}checked{% endif %}>
-                <label for="study-{{ study.id }}">
-                  <span class="study-option-title">{{ study.title }}</span>
-                  <span class="study-option-meta">{{ study.author.first_name }} {{ study.author.last_name }} | {{ submission_types[study.submission_type].label }} | {{ study.discipline | replace("-", " ") | title }}</span>
-                </label>
+                <div class="study-option-body">
+                  <label for="study-{{ study.id }}">
+                    <span class="study-option-title">{{ study.title }}</span>
+                    <span class="study-option-meta">{{ study.author.first_name }} {{ study.author.last_name }} | {{ submission_types[study.submission_type].label }} | {{ study.discipline | replace("-", " ") | title }}</span>
+                  </label>
+                  {% if study.versions %}
+                    <ul class="file-list">
+                      {% for file in study.versions[-1].files %}
+                        <li><a href="{{ url_for('download_file', file_id=file.id) }}" target="_blank" rel="noopener">{{ file.original_name }}<span class="visually-hidden"> from {{ study.title }} (opens in a new tab)</span></a></li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </div>
               </div>
             {% endfor %}
           </fieldset>
@@ -111,7 +120,7 @@
       </section>
     {% else %}
       <section>
-        <p class="empty-state">There are no accepted studies waiting for an issue. Accept studies from <a href="{{ url_for('all_submissions') }}">All submissions</a> first.</p>
+        <p class="empty-state">There are no accepted studies waiting for an issue. Editors accept studies during review, and they'll appear here.</p>
       </section>
     {% endif %}
 {% endblock %}

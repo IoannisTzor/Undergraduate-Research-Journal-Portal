@@ -299,6 +299,8 @@ def can_view_version(user, version):
         return True
     if user is None:
         return False
+    if user.role == "admin" and submission.status in ["accepted", "published"]:
+        return True
     if user.role == "editor":
         return True
     if submission.author_id == user.id:
@@ -1000,7 +1002,7 @@ def manage_submission(submission_id):
 
 
 @app.route("/editor/build-issue", methods=["GET", "POST"])
-@role_required("editor")
+@role_required("admin")
 def build_issue():
     if request.method == "POST":
         action = request.form.get("action")
@@ -1013,7 +1015,7 @@ def build_issue():
 
 
 @app.route("/editor/issues/<int:issue_id>/edit", methods=["GET", "POST"])
-@role_required("editor")
+@role_required("admin")
 def edit_issue(issue_id):
     issue = db.session.get(Issue, issue_id)
     if issue is None or issue.status != "draft":
@@ -1133,7 +1135,7 @@ def download_issue_pdf(issue_id):
     issue = db.session.get(Issue, issue_id)
     if issue is None or not issue.compiled_pdf:
         abort(404)
-    if issue.status != "published" and (g.user is None or g.user.role != "editor"):
+    if issue.status != "published" and (g.user is None or g.user.role != "admin"):
         abort(404)
     return send_from_directory(
         app.config["UPLOAD_FOLDER"],
