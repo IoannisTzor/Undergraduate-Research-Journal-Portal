@@ -22,14 +22,14 @@
 
     <section>
       <h2>Types of submissions</h2>
-      <p>The journal accepts four types of submissions. Read the requirements for yours carefully before submitting. Occasional typos won't lead to rejection, but major issues that affect readability may cause your work to be returned. If your work doesn't meet the formatting requirements, the editors may return it and invite you to adjust it and submit again.</p>
+      <p>The journal accepts four types of submissions. Read the requirements for yours carefully before submitting. Occasional typos won't lead to rejection, but major issues that affect readability may cause your work to be returned. If your work doesn't meet the formatting requirements, the editors may return it and invite you to adjust it and submit again. There's no limit on how many times you can submit, so if your work isn't accepted at first, you can always try again the following semester.</p>
 
       {% for type_key, type_info in submission_types.items() %}
         <article class="type-card">
           <h3>{{ type_info.label }}</h3>
           <p>{{ type_info.description }}</p>
           {% include "_type_requirements.html" %}
-          {% if can_submit and submission_window %}
+          {% if current_role == "submitter" and submission_window %}
             <a href="{{ url_for('submit_study', submission_type=type_key) }}" class="button">{{ type_info.submit_label }}</a>
           {% endif %}
         </article>
@@ -40,13 +40,13 @@
       <h2>What happens after you submit</h2>
       <ol class="steps">
         <li><strong>Requirements check.</strong> An editor checks that your work meets the formatting requirements for its type.</li>
-        <li><strong>Peer review.</strong> Your work is assigned to a peer reviewer, who reads it closely and fills in a rubric.</li>
-        <li><strong>Decision.</strong> You receive one of three decisions: <em>accepted</em>, <em>needs revisions</em> or <em>rejected</em>, with feedback either way.</li>
-        <li><strong>Revisions.</strong> If revisions are needed, you'll have a deadline to make them. The reviewer then checks your revised work and may suggest final adjustments.</li>
-        <li><strong>Advisory board approval.</strong> Accepted work gets a final check from a faculty advisor in its discipline.</li>
-        <li><strong>Publication.</strong> Your work appears in the next issue of the journal.</li>
+        <li><strong>Peer review.</strong> If it passes, your work is assigned to a peer reviewer, who reads it closely and fills in a rubric.</li>
+        <li><strong>Decision.</strong> You receive one of three decisions: <em>accepted</em>, <em>needs revisions</em> or <em>rejected</em>.</li>
+        <li><strong>Revision.</strong> If your work needs revisions, revise it based on the reviewer's feedback and upload your corrections. The reviewer checks the changes and either accepts the work or asks for further revision. This cycle may repeat until the work is ready to be accepted.</li>
+        <li><strong>Expert approval.</strong> Accepted work is sent to an expert in its discipline, to confirm it has no factual errors or misinformation.</li>
+        <li><strong>Publication.</strong> If it passes, your work is published in the current journal edition.</li>
       </ol>
-      <p>If your work is rejected, the feedback will help you improve it, and you're welcome to submit again. If you can't finish revisions before the deadline, your work moves to the next edition of the journal.</p>
+      <p>If your work is rejected, the decision comes with feedback, so you can make edits and submit an improved version.</p>
     </section>
 
     <section class="submit-prompt">
@@ -57,7 +57,7 @@
         <li>you have done work in STEM</li>
         <li>your submission follows APA 7th Edition formatting</li>
         <li>your submission is within the maximum length or size</li>
-        <li>your submission is the correct file type PDF</li>
+        <li>your submission is a PDF</li>
       </ul>
     </section>
 {% endblock %}

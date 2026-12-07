@@ -535,6 +535,19 @@ th {
   margin: 0;
 }
 
+/* Label above its text, for longer entries (instructions pages) */
+.details-list--stacked {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.details-list--stacked dd {
+  margin-bottom: 16px;
+}
+
+.details-list--stacked dd p {
+  margin: 0 0 8px;
+}
 
 /* ===== 15. Submission and review pages ===== */
 .study-download {
