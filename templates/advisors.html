@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 
-{% block title %}Advisors | STEM Student Journal{% endblock %}
+{% block title %}Final Experts | STEM Student Journal{% endblock %}
 
 {% block content %}
     <section>
-      <h1>Advisors</h1>
-      <p class="intro">Faculty advisors who do the final check on studies in their discipline. Each submission's page lists the advisors for its discipline, with an email link.</p>
+      <h1>Final Experts</h1>
+      <p class="intro">Final Experts who do the final check on studies in their discipline. Each submission's page lists the Final Expert for its discipline, with an email link.</p>
     </section>
 
     <section>
-      <h2>All advisors</h2>
+      <h2>All Final Experts</h2>
       {% if advisors %}
         <div class="table-wrap">
           <table>
@@ -40,12 +40,12 @@
           </table>
         </div>
       {% else %}
-        <p class="empty-state">There are no advisors yet. Add the first one below.</p>
+        <p class="empty-state">There are no Final Experts yet. Add the first one below.</p>
       {% endif %}
     </section>
 
     <section class="form-page form-page--wide">
-      <h2>Add an advisor</h2>
+      <h2>Add a Final Expert</h2>
       <form method="post">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
@@ -74,7 +74,7 @@
           </select>
         </div>
 
-        <button type="submit" name="action" value="add" class="button">Add advisor</button>
+        <button type="submit" name="action" value="add" class="button">Add Final Expert</button>
       </form>
     </section>
 {% endblock %}

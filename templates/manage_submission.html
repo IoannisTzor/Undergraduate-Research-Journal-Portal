@@ -152,9 +152,9 @@
     </section>
 
         <section>
-      <h2>Advisors for the final check</h2>
+      <h2>Final Experts for the final check</h2>
       {% if advisors %}
-        <p class="field-hint">These advisors cover {{ disciplines[submission.discipline] }}. The email link opens your email app with the study's title in the subject.</p>
+        <p class="field-hint">These Final Experts cover {{ disciplines[submission.discipline] }}. The email link opens your email app with the study's title in the subject.</p>
         <ul class="reviewer-list">
           {% for advisor in advisors %}
             <li>
@@ -165,8 +165,8 @@
         </ul>
       {% else %}
         <p class="empty-state">
-          There are no advisors for {{ disciplines[submission.discipline] }} yet.
-          <a href="{{ url_for('manage_advisors') }}">Add one on the Advisors page</a>.
+          There are no Final Experts for {{ disciplines[submission.discipline] }} yet.
+          <a href="{{ url_for('manage_advisors') }}">Add one on the Final Experts page</a>.
         </p>
       {% endif %}
     </section>

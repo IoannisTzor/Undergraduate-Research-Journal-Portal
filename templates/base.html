@@ -13,7 +13,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="{{ url_for('home') }}" class="site-name">STEM Student Journal</a>
+      <a href="{{ url_for('home') }}" class="site-name">CMU Research Journal</a>
       <nav>
         <ul>
           <li><a href="{{ url_for('home') }}">Home</a></li>
@@ -30,7 +30,7 @@
           {% elif current_role == "editor" %}
             <li><a href="{{ url_for('my_submissions') }}">My submissions</a></li>
             <li><a href="{{ url_for('all_submissions') }}">All submissions</a></li>
-            <li><a href="{{ url_for('manage_advisors') }}">Advisors</a></li>
+            <li><a href="{{ url_for('manage_advisors') }}">Final Experts</a></li>
             <li><a href="{{ url_for('submission_windows') }}">Submission windows</a></li>
             <li><a href="{{ url_for('instructions', audience='editors') }}">Instructions</a></li>
           {% elif current_role == "admin" %}
@@ -64,7 +64,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p class="footer-name">STEM Student Journal</p>
+      <p class="footer-name">CMU Research Journal</p>
       <p>Central Michigan University</p>
     </div>
   </footer>
